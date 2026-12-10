@@ -1,0 +1,22 @@
+TEST T04: Missing value: blank segment is flagged, not filled in
+INPUT : input/synthetic/blank-segment.csv
+OUTPUT: output/test-T04-output.csv
+COMMAND: python3 src/route_leads.py --input input/synthetic/blank-segment.csv --output output/test-T04-output.csv
+EXIT CODE: 0
+--- stdout ---
+records processed : 1
+valid             : 0
+exceptions        : 1
+  ARCHIVED            : 0
+  ROUTED_ACTIVE       : 0
+  AWAITING_FOLLOW_UP  : 0
+  ESCALATED           : 0
+  EXCEPTION_REVIEW    : 1
+--- stderr ---
+--- output rows (event_id | state | owner | rule | reason) ---
+EVENT-9002 | EXCEPTION_REVIEW | Data Steward (Exception Queue) | EX | segment is missing/blank
+--- expected ---
+EXCEPTION_REVIEW; segment cell remains empty in output (no default substituted); reason 'segment is missing/blank'
+--- observed ---
+exit 0; EXCEPTION_REVIEW; segment value kept as ''; reason: segment is missing/blank
+--- result: PASS ---

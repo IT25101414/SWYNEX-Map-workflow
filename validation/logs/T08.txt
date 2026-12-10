@@ -1,0 +1,26 @@
+TEST T08: Rule precedence & boundaries (closed+attempt 3, attempt 2 vs 3)
+INPUT : input/synthetic/rule-boundaries.csv
+OUTPUT: output/test-T08-output.csv
+COMMAND: python3 src/route_leads.py --input input/synthetic/rule-boundaries.csv --output output/test-T08-output.csv
+EXIT CODE: 0
+--- stdout ---
+records processed : 5
+valid             : 5
+exceptions        : 0
+  ARCHIVED            : 1
+  ROUTED_ACTIVE       : 1
+  AWAITING_FOLLOW_UP  : 1
+  ESCALATED           : 2
+  EXCEPTION_REVIEW    : 0
+--- stderr ---
+--- output rows (event_id | state | owner | rule | reason) ---
+EVENT-9010 | ARCHIVED | No owner (archived) | R1 | status=closed: no further owner action
+EVENT-9011 | ESCALATED | SMB Team Lead | R2 | status=open and attempt=3 (max): escalate to team lead
+EVENT-9012 | ROUTED_ACTIVE | SMB Sales Team | R3 | status=open, attempt=2: assign to segment team
+EVENT-9013 | ESCALATED | Mid-Market Team Lead | R2 | status=pending and attempt=3 (max): escalate to team lead
+EVENT-9014 | AWAITING_FOLLOW_UP | Mid-Market Sales Team | R4 | status=pending, attempt=1: segment team follows up
+--- expected ---
+[(ARCHIVED, No owner (archived), R1), (ESCALATED, SMB Team Lead, R2), (ROUTED_ACTIVE, SMB Sales Team, R3), (ESCALATED, Mid-Market Team Lead, R2), (AWAITING_FOLLOW_UP, Mid-Market Sales Team, R4)]
+--- observed ---
+exit 0; [('ARCHIVED', 'No owner (archived)', 'R1'), ('ESCALATED', 'SMB Team Lead', 'R2'), ('ROUTED_ACTIVE', 'SMB Sales Team', 'R3'), ('ESCALATED', 'Mid-Market Team Lead', 'R2'), ('AWAITING_FOLLOW_UP', 'Mid-Market Sales Team', 'R4')]
+--- result: PASS ---

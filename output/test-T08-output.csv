@@ -1,0 +1,6 @@
+event_id,lead_id,segment,status,attempt,validation_result,route_state,owner,rule_id,reason
+EVENT-9010,LEAD-9010,Enterprise,closed,3,VALID,ARCHIVED,No owner (archived),R1,status=closed: no further owner action
+EVENT-9011,LEAD-9011,Small business,open,3,VALID,ESCALATED,SMB Team Lead,R2,status=open and attempt=3 (max): escalate to team lead
+EVENT-9012,LEAD-9012,Small business,open,2,VALID,ROUTED_ACTIVE,SMB Sales Team,R3,"status=open, attempt=2: assign to segment team"
+EVENT-9013,LEAD-9013,Mid-market,pending,3,VALID,ESCALATED,Mid-Market Team Lead,R2,status=pending and attempt=3 (max): escalate to team lead
+EVENT-9014,LEAD-9014,Mid-market,pending,1,VALID,AWAITING_FOLLOW_UP,Mid-Market Sales Team,R4,"status=pending, attempt=1: segment team follows up"

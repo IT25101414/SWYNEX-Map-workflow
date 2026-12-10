@@ -1,0 +1,3 @@
+event_id,lead_id,segment,status,attempt,validation_result,route_state,owner,rule_id,reason
+EVENT-9006,LEAD-9006,Mid-market,open,1,VALID,ROUTED_ACTIVE,Mid-Market Sales Team,R3,"status=open, attempt=1: assign to segment team"
+EVENT-9006,LEAD-9007,Mid-market,pending,2,INVALID,EXCEPTION_REVIEW,Data Steward (Exception Queue),EX,duplicate event_id 'EVENT-9006' (first seen in record 1)

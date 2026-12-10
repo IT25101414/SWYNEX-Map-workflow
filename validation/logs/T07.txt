@@ -1,0 +1,23 @@
+TEST T07: Constraint violation: duplicate event_id
+INPUT : input/synthetic/duplicate-event.csv
+OUTPUT: output/test-T07-output.csv
+COMMAND: python3 src/route_leads.py --input input/synthetic/duplicate-event.csv --output output/test-T07-output.csv
+EXIT CODE: 0
+--- stdout ---
+records processed : 2
+valid             : 1
+exceptions        : 1
+  ARCHIVED            : 0
+  ROUTED_ACTIVE       : 1
+  AWAITING_FOLLOW_UP  : 0
+  ESCALATED           : 0
+  EXCEPTION_REVIEW    : 1
+--- stderr ---
+--- output rows (event_id | state | owner | rule | reason) ---
+EVENT-9006 | ROUTED_ACTIVE | Mid-Market Sales Team | R3 | status=open, attempt=1: assign to segment team
+EVENT-9006 | EXCEPTION_REVIEW | Data Steward (Exception Queue) | EX | duplicate event_id 'EVENT-9006' (first seen in record 1)
+--- expected ---
+first occurrence ROUTED_ACTIVE; second occurrence EXCEPTION_REVIEW with 'duplicate event_id'
+--- observed ---
+exit 0; row1 ROUTED_ACTIVE; row2 EXCEPTION_REVIEW (duplicate event_id 'EVENT-9006' (first seen in record 1))
+--- result: PASS ---

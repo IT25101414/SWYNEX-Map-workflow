@@ -1,0 +1,6 @@
+event_id,lead_id,segment,status,attempt
+EVENT-9010,LEAD-9010,Enterprise,closed,3
+EVENT-9011,LEAD-9011,Small business,open,3
+EVENT-9012,LEAD-9012,Small business,open,2
+EVENT-9013,LEAD-9013,Mid-market,pending,3
+EVENT-9014,LEAD-9014,Mid-market,pending,1

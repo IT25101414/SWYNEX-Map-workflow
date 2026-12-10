@@ -1,0 +1,2 @@
+event_id,lead_id,segment,status,attempt,validation_result,route_state,owner,rule_id,reason
+EVENT-9001,LEAD-9001,Enterprise,open,4,INVALID,EXCEPTION_REVIEW,Data Steward (Exception Queue),EX,attempt 4 outside allowed range 1-3

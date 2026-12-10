@@ -1,0 +1,23 @@
+TEST T06: Constraint violation: status 'Open' (wrong case) and unknown segment 'Startup'
+INPUT : input/synthetic/invalid-status-segment.csv
+OUTPUT: output/test-T06-output.csv
+COMMAND: python3 src/route_leads.py --input input/synthetic/invalid-status-segment.csv --output output/test-T06-output.csv
+EXIT CODE: 0
+--- stdout ---
+records processed : 2
+valid             : 0
+exceptions        : 2
+  ARCHIVED            : 0
+  ROUTED_ACTIVE       : 0
+  AWAITING_FOLLOW_UP  : 0
+  ESCALATED           : 0
+  EXCEPTION_REVIEW    : 2
+--- stderr ---
+--- output rows (event_id | state | owner | rule | reason) ---
+EVENT-9004 | EXCEPTION_REVIEW | Data Steward (Exception Queue) | EX | status 'Open' not in ['open', 'pending', 'closed']
+EVENT-9005 | EXCEPTION_REVIEW | Data Steward (Exception Queue) | EX | segment 'Startup' not in ['Enterprise', 'Mid-market', 'Small business']
+--- expected ---
+both rows EXCEPTION_REVIEW; reasons cite status 'Open' and segment 'Startup' (strict matching, no silent case-fixing)
+--- observed ---
+exit 0; states ['EXCEPTION_REVIEW', 'EXCEPTION_REVIEW']; reasons: ["status 'Open' not in ['open', 'pending', 'closed']", "segment 'Startup' not in ['Enterprise', 'Mid-market', 'Small business']"]
+--- result: PASS ---

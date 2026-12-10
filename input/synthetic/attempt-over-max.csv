@@ -1,0 +1,2 @@
+event_id,lead_id,segment,status,attempt
+EVENT-9001,LEAD-9001,Enterprise,open,4

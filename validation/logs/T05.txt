@@ -1,0 +1,14 @@
+TEST T05: Missing input column: 'attempt' absent from file
+INPUT : input/synthetic/missing-column.csv
+OUTPUT: output/test-T05-output.csv
+COMMAND: python3 src/route_leads.py --input input/synthetic/missing-column.csv --output output/test-T05-output.csv
+EXIT CODE: 1
+--- stdout ---
+--- stderr ---
+ERROR: missing required column(s): attempt
+--- output rows (event_id | state | owner | rule | reason) ---
+--- expected ---
+exit 1; stderr 'ERROR: missing required column(s): attempt'; no output rows produced
+--- observed ---
+exit 1; stderr: ERROR: missing required column(s): attempt
+--- result: PASS ---

@@ -1,0 +1,45 @@
+TEST T10: Original input is never modified (SHA-256 before/after run)
+INPUT : input/practice-data.csv
+OUTPUT: output/test-T10-output.csv
+COMMAND: python3 src/route_leads.py --input input/practice-data.csv --output output/test-T10-output.csv
+EXIT CODE: 0
+--- stdout ---
+records processed : 24
+valid             : 24
+exceptions        : 0
+  ARCHIVED            : 9
+  ROUTED_ACTIVE       : 5
+  AWAITING_FOLLOW_UP  : 5
+  ESCALATED           : 5
+  EXCEPTION_REVIEW    : 0
+--- stderr ---
+--- output rows (event_id | state | owner | rule | reason) ---
+EVENT-0001 | ARCHIVED | No owner (archived) | R1 | status=closed: no further owner action
+EVENT-0002 | AWAITING_FOLLOW_UP | Enterprise Sales Team | R4 | status=pending, attempt=1: segment team follows up
+EVENT-0003 | ROUTED_ACTIVE | Enterprise Sales Team | R3 | status=open, attempt=1: assign to segment team
+EVENT-0004 | ROUTED_ACTIVE | Enterprise Sales Team | R3 | status=open, attempt=2: assign to segment team
+EVENT-0005 | ROUTED_ACTIVE | SMB Sales Team | R3 | status=open, attempt=1: assign to segment team
+EVENT-0006 | ARCHIVED | No owner (archived) | R1 | status=closed: no further owner action
+EVENT-0007 | ARCHIVED | No owner (archived) | R1 | status=closed: no further owner action
+EVENT-0008 | AWAITING_FOLLOW_UP | SMB Sales Team | R4 | status=pending, attempt=2: segment team follows up
+EVENT-0009 | ARCHIVED | No owner (archived) | R1 | status=closed: no further owner action
+EVENT-0010 | ROUTED_ACTIVE | Mid-Market Sales Team | R3 | status=open, attempt=1: assign to segment team
+EVENT-0011 | ESCALATED | SMB Team Lead | R2 | status=pending and attempt=3 (max): escalate to team lead
+EVENT-0012 | ESCALATED | Enterprise Team Lead | R2 | status=pending and attempt=3 (max): escalate to team lead
+EVENT-0013 | ESCALATED | Mid-Market Team Lead | R2 | status=open and attempt=3 (max): escalate to team lead
+EVENT-0014 | ARCHIVED | No owner (archived) | R1 | status=closed: no further owner action
+EVENT-0015 | ARCHIVED | No owner (archived) | R1 | status=closed: no further owner action
+EVENT-0016 | ESCALATED | SMB Team Lead | R2 | status=pending and attempt=3 (max): escalate to team lead
+EVENT-0017 | ESCALATED | Mid-Market Team Lead | R2 | status=pending and attempt=3 (max): escalate to team lead
+EVENT-0018 | AWAITING_FOLLOW_UP | Mid-Market Sales Team | R4 | status=pending, attempt=2: segment team follows up
+EVENT-0019 | ARCHIVED | No owner (archived) | R1 | status=closed: no further owner action
+EVENT-0020 | ARCHIVED | No owner (archived) | R1 | status=closed: no further owner action
+EVENT-0021 | AWAITING_FOLLOW_UP | SMB Sales Team | R4 | status=pending, attempt=2: segment team follows up
+EVENT-0022 | ROUTED_ACTIVE | Enterprise Sales Team | R3 | status=open, attempt=1: assign to segment team
+EVENT-0023 | AWAITING_FOLLOW_UP | Enterprise Sales Team | R4 | status=pending, attempt=1: segment team follows up
+EVENT-0024 | ARCHIVED | No owner (archived) | R1 | status=closed: no further owner action
+--- expected ---
+SHA-256 of input/practice-data.csv identical before and after processing
+--- observed ---
+before 55294deec87245c9...; after 55294deec87245c9...; identical: True
+--- result: PASS ---

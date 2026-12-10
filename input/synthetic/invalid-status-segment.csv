@@ -1,0 +1,3 @@
+event_id,lead_id,segment,status,attempt
+EVENT-9004,LEAD-9004,Enterprise,Open,1
+EVENT-9005,LEAD-9005,Startup,open,1

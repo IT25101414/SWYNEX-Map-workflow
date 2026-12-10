@@ -1,0 +1,22 @@
+TEST T02: Missing or empty input: header-only file, no records
+INPUT : input/synthetic/empty-header-only.csv
+OUTPUT: output/test-T02-output.csv
+COMMAND: python3 src/route_leads.py --input input/synthetic/empty-header-only.csv --output output/test-T02-output.csv
+EXIT CODE: 2
+--- stdout ---
+records processed : 0
+valid             : 0
+exceptions        : 0
+  ARCHIVED            : 0
+  ROUTED_ACTIVE       : 0
+  AWAITING_FOLLOW_UP  : 0
+  ESCALATED           : 0
+  EXCEPTION_REVIEW    : 0
+--- stderr ---
+WARNING: input has zero records; header-only output written
+--- output rows (event_id | state | owner | rule | reason) ---
+--- expected ---
+exit 2 (empty-input warning); header-only output with 0 rows; stderr says 'zero records'; no crash
+--- observed ---
+exit 2; 0 output rows; stderr: WARNING: input has zero records; header-only output written
+--- result: PASS ---
